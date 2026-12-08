@@ -24,6 +24,30 @@
           "value": "这个映射用两种彼此独立的铺法编码每个双重词。其逆映射由两组骨牌位置重构原词，从而给出 Fibonacci 数平方计数的双射证明。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 both sides are singletons and the map sends the empty word to the pair of empty lists. At n=1 the domain consists of 11 and its bit pair is (false,false).",
+        "correspondence": {
+          "conclusion": "The explicit parity-swapped map defines a size-preserving bijection to all ordered pairs of Fibonacci tilings.",
+          "correspondence": "The frozen map restricts to labels at most m and records the two maximum gaps, then swaps the bit positions at odd m. The valid bit lists are equivalent to tilings. Set.BijOn verifies this specific map and hence the construction requested in the paper.",
+          "definitions": "The class is the doubled-alphabet set defined in section 1. The chosen Fibonacci objects are unit-square and domino tilings encoded by their domino right endpoints.",
+          "hypotheses": "Words on the doubled alphabet exclude abba for a distinct from b and simultaneously avoid both classical patterns. The tiling restrictions are built into the codomain.",
+          "reviewer": "site-review--X3yIWzTmkrSVs8OpMlJarn4bYOyClLAe9JPcTKMZdI",
+          "scope": "The target concerns the second question in the paragraph. The first asks for direct bijections between distinct Table 3 classes. Theorem 2.6 establishes the enumeration and the individual Table 4 rows concern other patterns.",
+          "source_statement": "The second question in section 4 at S4.p4.1 of arXiv:2412.00336v6 asks for a simple bijective proof of Theorem 2.6 between the specified avoidance class and pairs of Fibonacci objects of the same size."
+        },
+        "dependencies": "The frozen proposition uses Mathlib List.Sublist, List.Perm, List.IsInfix and Set.BijOn. It was independently typechecked with Lean 4.35.0 and the registered Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Every n in the natural numbers, every valid word of length 2*n, and every ordered pair of valid length-n tilings. Equal tilings in the pair are allowed.",
+        "evidence": {
+          "audit_sha256": "33759c1d6e9a47ab981cb42abd1cd3777a9f75ae16cb273f3658e7790e256ff0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e12134d81c43187d3d9970af4eb491595ccae86537573afe615bd6b6c2946b7"
+        },
+        "nonvacuity": "At every size the word with descending adjacent doubled blocks satisfies the avoidance conditions. The pair of all-false words represents two all-square tilings.",
+        "preparer": "site-publication-5f81a313e4658a4ac3fb8c9c66e847ca1ea5dd07",
+        "reviewer": "site-review--X3yIWzTmkrSVs8OpMlJarn4bYOyClLAe9JPcTKMZdI",
+        "source_sha256": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a",
+        "target_digest": "cf8f6591336669b46321d7632d5c07367868ea3415fb8a48aed64f53f510a9d5"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "5f81a313e4658a4ac3fb8c9c66e847ca1ea5dd07",
         "sha256": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf8f6591336669b46321d7632d5c07367868ea3415fb8a48aed64f53f510a9d5"
     }
   }
