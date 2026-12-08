@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045417-CA47-ElizaldeLuoNonnestingFibonacciBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge0$, let $\\mathcal C_n(132,213)$ consist of all words on $\\{1,\\ldots,n\\}$ with each letter appearing exactly twice, with no subsequence $abba$ for distinct letters $a,b$, and with neither $132$ nor $213$ as a classical pattern. Construct a direct bijection between this set and ordered pairs of tilings of a length-$n$ board by unit squares and dominoes.\n\nThe Lean target uses the following map. For each $m=1,\\ldots,n$, delete all letters larger than $m$ and write the remaining word as $\\alpha_m\\,m\\,\\beta_m\\,m\\,\\gamma_m$. Let $p_m$ indicate that $\\alpha_m$ is nonempty and let $q_m$ indicate that $\\beta_m$ is nonempty. Put $(p_m,q_m)$ in position $m$ of the two Boolean words when $m$ is even, and put $(q_m,p_m)$ there when $m$ is odd. Show that this gives a bijection onto all ordered pairs of length-$n$ Boolean words whose first bit, if present, is zero and which have no adjacent ones. A one at position $m$ marks a domino covering $m-1,m$. All other cells are covered by unit squares. At $n=0$ the empty word corresponds to the pair of empty tilings.",
+          "title": "Elizalde–Luo’s direct Fibonacci bijection for nonnesting permutations avoiding 132 and 213",
+          "value": "The map encodes each doubled word by two independent tilings. Inverting the map reconstructs the word from the two sets of domino positions and gives a bijective proof of the squared Fibonacci count."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge0$，令 $\\mathcal C_n(132,213)$ 为满足以下条件的词的集合。字母取自 $\\{1,\\ldots,n\\}$，每个字母恰出现两次。任意不同字母 $a,b$ 都不能构成子序列 $abba$，并且词同时避免经典模式 $132$ 与 $213$。构造这个集合与长度为 $n$ 的棋盘铺法有序对之间的直接双射，每种铺法只使用单位方块和骨牌。\n\nLean 目标指定如下映射。对每个 $m=1,\\ldots,n$，删去所有大于 $m$ 的字母，将剩下的词写成 $\\alpha_m\\,m\\,\\beta_m\\,m\\,\\gamma_m$。用 $p_m$ 表示 $\\alpha_m$ 是否非空，用 $q_m$ 表示 $\\beta_m$ 是否非空。$m$ 为偶数时，将 $(p_m,q_m)$ 写入两个布尔词的第 $m$ 位。$m$ 为奇数时，将 $(q_m,p_m)$ 写入第 $m$ 位。证明该映射双射到所有满足以下条件的长度 $n$ 布尔词有序对。每个词若有第一位，则第一位为零，且没有相邻的两个一。第 $m$ 位为一表示一块骨牌覆盖第 $m-1,m$ 格，其余格子各用一个单位方块覆盖。$n=0$ 时，空词对应由两个空铺法组成的有序对。",
+          "title": "Elizalde–Luo 问题：同时避免 132 与 213 的非嵌套排列与 Fibonacci 铺法的直接双射",
+          "value": "这个映射用两种彼此独立的铺法编码每个双重词。其逆映射由两组骨牌位置重构原词，从而给出 Fibonacci 数平方计数的双射证明。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "arXiv:2412.00336v6, §4, paragraph at S4.p4.1, second question, on a simple bijective proof of Theorem 2.6 (journal p. 37).",
+        "path": "README.md",
+        "prior_credit": "Sergi Elizalde and Amya Luo posed the direct-bijection question in v3 (2025), retained it in v6, and established the count and the maximum-insertion classification in Theorem 2.6. The Lean4Human implementation supplies the explicit alternating-gap map, derived from their four insertion cases.",
+        "revision": "5f81a313e4658a4ac3fb8c9c66e847ca1ea5dd07",
+        "sha256": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a"
+      },
+      "state": "preparing",
+      "target_digest": "cf8f6591336669b46321d7632d5c07367868ea3415fb8a48aed64f53f510a9d5"
+    }
+  }
 }
