@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "all words on $\\{1,\\ldots,n\\}$ with each letter appearing exactly twice",
+      "id": "doubled_alphabet",
+      "lean_fragment": "w.Perm ((List.range' 1 n).flatMap fun i => [i, i])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with no subsequence $abba$ for distinct letters $a,b$",
+      "id": "nonnesting",
+      "lean_fragment": "(∀ a b : ℕ, a ≠ b → ¬ ([a, b, b, a].Sublist w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with neither $132$ nor $213$ as a classical pattern",
+      "id": "classical_patterns",
+      "lean_fragment": "¬ ([a, c, b].Sublist w) ∧ ¬ ([b, a, c].Sublist w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "delete all letters larger than $m$ and write the remaining word",
+      "id": "gap_encoding",
+      "lean_fragment": "let restricted := w.filter fun i => i ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose first bit, if present, is zero and which have no adjacent ones",
+      "id": "tilings",
+      "lean_fragment": "w.length = n ∧ w.head? ≠ some true ∧ ¬ ([true, true].IsInfix w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a direct bijection between this set and ordered pairs of tilings of a length-$n$ board by unit squares and dominoes.",
+      "id": "bijection",
+      "lean_fragment": "∀ n : ℕ,\n    Set.BijOn (nonnestingFibonacciMap n)\n      (nonnesting132213Words n)\n      (fibonacciEndpointWords n ×ˢ fibonacciEndpointWords n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f81a313e4658a4ac3fb8c9c66e847ca1ea5dd07",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the two-track encoding by the gaps at the successive maxima to be bijective onto pairs of square-and-domino tilings of the same length.",
+      "credit": "Sergi Elizalde and Amya Luo ask the question in arXiv:2412.00336v3 (2025) and retain it in v6, section 4, journal p. 37. Their Theorem 2.6 proves the squared Fibonacci enumeration and gives the four maximum-insertion cases. The portal implementation specifies the alternating-gap map derived from these cases.",
+      "motivation": "Theorem 2.6 counts these doubled words by a recurrence for the square of Fibonacci numbers. Section 4 asks for a direct explanation via pairs of Fibonacci objects.",
+      "statement": "For each integer $n\\ge0$, let $\\mathcal C_n(132,213)$ consist of all words on $\\{1,\\ldots,n\\}$ with each letter appearing exactly twice, with no subsequence $abba$ for distinct letters $a,b$, and with neither $132$ nor $213$ as a classical pattern. Construct a direct bijection between this set and ordered pairs of tilings of a length-$n$ board by unit squares and dominoes.\n\nThe Lean target uses the following map. For each $m=1,\\ldots,n$, delete all letters larger than $m$ and write the remaining word as $\\alpha_m\\,m\\,\\beta_m\\,m\\,\\gamma_m$. Let $p_m$ indicate that $\\alpha_m$ is nonempty and let $q_m$ indicate that $\\beta_m$ is nonempty. Put $(p_m,q_m)$ in position $m$ of the two Boolean words when $m$ is even, and put $(q_m,p_m)$ there when $m$ is odd. Show that this gives a bijection onto all ordered pairs of length-$n$ Boolean words whose first bit, if present, is zero and which have no adjacent ones. A one at position $m$ marks a domino covering $m-1,m$. All other cells are covered by unit squares. At $n=0$ the empty word corresponds to the pair of empty tilings.",
+      "title": "Elizalde–Luo’s direct Fibonacci bijection for nonnesting permutations avoiding 132 and 213"
+    },
+    "zh": {
+      "contribution": "冻结目标要求证明，按各级最大字母的两个空隙读取布尔位并在奇数位置交换两位，可将原词双射到同长度的方块与骨牌铺法有序对。",
+      "credit": "Sergi Elizalde 与 Amya Luo 在 2025 年 arXiv 第 3 版提出该问题，第 6 版与期刊第 37 页保留该提问。定理 2.6 的计数及四种最大字母插入情形归功于两位作者。平台实现据此选定了交替读位的具体映射。",
+      "motivation": "定理 2.6 用递推得到 Fibonacci 数平方的计数。第 4 节进一步询问能否用同规模的一对 Fibonacci 对象给出直接双射。",
+      "statement": "对每个整数 $n\\ge0$，令 $\\mathcal C_n(132,213)$ 为满足以下条件的词的集合。字母取自 $\\{1,\\ldots,n\\}$，每个字母恰出现两次。任意不同字母 $a,b$ 都不能构成子序列 $abba$，并且词同时避免经典模式 $132$ 与 $213$。构造这个集合与长度为 $n$ 的棋盘铺法有序对之间的直接双射，每种铺法只使用单位方块和骨牌。\n\nLean 目标指定如下映射。对每个 $m=1,\\ldots,n$，删去所有大于 $m$ 的字母，将剩下的词写成 $\\alpha_m\\,m\\,\\beta_m\\,m\\,\\gamma_m$。用 $p_m$ 表示 $\\alpha_m$ 是否非空，用 $q_m$ 表示 $\\beta_m$ 是否非空。$m$ 为偶数时，将 $(p_m,q_m)$ 写入两个布尔词的第 $m$ 位。$m$ 为奇数时，将 $(q_m,p_m)$ 写入第 $m$ 位。证明该映射双射到所有满足以下条件的长度 $n$ 布尔词有序对。每个词若有第一位，则第一位为零，且没有相邻的两个一。第 $m$ 位为一表示一块骨牌覆盖第 $m-1,m$ 格，其余格子各用一个单位方块覆盖。$n=0$ 时，空词对应由两个空铺法组成的有序对。",
+      "title": "Elizalde–Luo 问题：同时避免 132 与 213 的非嵌套排列与 Fibonacci 铺法的直接双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045417-CA47-ElizaldeLuoNonnestingFibonacciBijection",
+  "review_scope": {
+    "boundary_cases": "At n=0 both sides are singletons and the map sends the empty word to the pair of empty lists. At n=1 the domain consists of 11 and its bit pair is (false,false).",
+    "correspondence": {
+      "conclusion": "The explicit parity-swapped map defines a size-preserving bijection to all ordered pairs of Fibonacci tilings.",
+      "correspondence": "The frozen map restricts to labels at most m and records the two maximum gaps, then swaps the bit positions at odd m. The valid bit lists are equivalent to tilings. Set.BijOn verifies this specific map and hence the construction requested in the paper.",
+      "definitions": "The class is the doubled-alphabet set defined in section 1. The chosen Fibonacci objects are unit-square and domino tilings encoded by their domino right endpoints.",
+      "hypotheses": "Words on the doubled alphabet exclude abba for a distinct from b and simultaneously avoid both classical patterns. The tiling restrictions are built into the codomain.",
+      "reviewer": "site-review--X3yIWzTmkrSVs8OpMlJarn4bYOyClLAe9JPcTKMZdI",
+      "scope": "The target concerns the second question in the paragraph. The first asks for direct bijections between distinct Table 3 classes. Theorem 2.6 establishes the enumeration and the individual Table 4 rows concern other patterns.",
+      "source_statement": "The second question in section 4 at S4.p4.1 of arXiv:2412.00336v6 asks for a simple bijective proof of Theorem 2.6 between the specified avoidance class and pairs of Fibonacci objects of the same size."
+    },
+    "dependencies": "The frozen proposition uses Mathlib List.Sublist, List.Perm, List.IsInfix and Set.BijOn. It was independently typechecked with Lean 4.35.0 and the registered Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Every n in the natural numbers, every valid word of length 2*n, and every ordered pair of valid length-n tilings. Equal tilings in the pair are allowed.",
+    "nonvacuity": "At every size the word with descending adjacent doubled blocks satisfies the avoidance conditions. The pair of all-false words represents two all-square tilings.",
+    "preparer": "site-publication-5f81a313e4658a4ac3fb8c9c66e847ca1ea5dd07",
+    "reviewer": "site-review--X3yIWzTmkrSVs8OpMlJarn4bYOyClLAe9JPcTKMZdI",
+    "source_sha256": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a",
+    "target_digest": "cf8f6591336669b46321d7632d5c07367868ea3415fb8a48aed64f53f510a9d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Amya Luo"
+    ],
+    "locator": "arXiv:2412.00336v6, §4, paragraph at S4.p4.1, second question, on a simple bijective proof of Theorem 2.6 (journal p. 37).",
+    "path": "README.md",
+    "prior_credit": "Sergi Elizalde and Amya Luo posed the direct-bijection question in v3 (2025), retained it in v6, and established the count and the maximum-insertion classification in Theorem 2.6. The Lean4Human implementation supplies the explicit alternating-gap map, derived from their four insertion cases.",
+    "revision": "5f81a313e4658a4ac3fb8c9c66e847ca1ea5dd07",
+    "sha256": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a"
+  },
+  "source_digest": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a",
+  "sources": {
+    "README.md": {
+      "sha256": "641ecc829e82509e0ee38a62f1c85b7e6f8bf60930379a29d1689fce53996b9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Function\nimport Mathlib.Data.List.Infix\n\n/-- Words on the doubled alphabet avoiding the two nesting patterns and 132 and 213. -/\ndef nonnesting132213Words (n : ℕ) : Set (List ℕ) :=\n  {w |\n    w.Perm ((List.range' 1 n).flatMap fun i => [i, i]) ∧\n    (∀ a b : ℕ, a ≠ b → ¬ ([a, b, b, a].Sublist w)) ∧\n    (∀ a b c : ℕ, a < b → b < c →\n      ¬ ([a, c, b].Sublist w) ∧ ¬ ([b, a, c].Sublist w))}\n\n/-- Mark the right endpoint of each domino in a tiling by squares and dominoes. -/\ndef fibonacciEndpointWords (n : ℕ) : Set (List Bool) :=\n  {w | w.length = n ∧ w.head? ≠ some true ∧ ¬ ([true, true].IsInfix w)}\n\n/-- Record the gaps before and between the copies of m after deleting all larger letters.\nUse the two gap bits in their original order for even m and swap them for odd m. -/\ndef nonnestingFibonacciStep (w : List ℕ) (m : ℕ) : Bool × Bool :=\n  let restricted := w.filter fun i => i ≤ m\n  let before := restricted.head? != some m\n  let between := (restricted.dropWhile (· != m))[1]? != some m\n  if m % 2 = 0 then (before, between) else (between, before)\n\n/-- Read the two endpoint tracks in order of increasing letter. -/\ndef nonnestingFibonacciMap (n : ℕ) (w : List ℕ) : List Bool × List Bool :=\n  ((List.range' 1 n).map (nonnestingFibonacciStep w)).unzip\n\n/-- The specified gap map gives the direct bijection asked for in Further research. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Set.BijOn (nonnestingFibonacciMap n)\n      (nonnesting132213Words n)\n      (fibonacciEndpointWords n ×ˢ fibonacciEndpointWords n)\n",
+    "state": "preparing",
+    "target_digest": "cf8f6591336669b46321d7632d5c07367868ea3415fb8a48aed64f53f510a9d5"
+  },
+  "target_id": "proposition"
+}
